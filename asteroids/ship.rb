@@ -9,7 +9,7 @@ module Asteroids
       Engine::GameObject.create(
         name: "Ship",
         pos: pos,
-        scale: Vector[50, 50, 1],
+        scale: CGLM::Vec3[50, 50, 1],
         components: [
           ShipEngine.create,
           WrapAround.new,

@@ -9,9 +9,9 @@ Engine.start do
   Engine::Cursor.disable
 
   Rendering::RenderPipeline.set_skybox_colors(
-    ground: Vector[0.1, 0.1, 0.3],
-    horizon: Vector[0.7, 0.8, 0.9],
-    sky: Vector[0.3, 0.5, 0.8],
+    ground: CGLM::Vec3[0.1, 0.1, 0.3],
+    horizon: CGLM::Vec3[0.7, 0.8, 0.9],
+    sky: CGLM::Vec3[0.3, 0.5, 0.8],
     ground_y: -0.1,
     horizon_y: 0.0,
     sky_y: 0.3
@@ -34,8 +34,8 @@ Engine.start do
 
   Engine::GameObject.create(
     name: "Camera",
-    pos: Vector[0, 1, 8],
-    rotation: Vector[0, 0, 0],
+    pos: CGLM::Vec3[0, 1, 8],
+    rotation: CGLM::Vec3[0, 0, 0],
     components: [
       Engine::Components::PerspectiveCamera.create(fov: 45.0, aspect: 1920.0 / 1080.0, near: 0.1, far: 50.0),
       CameraController.create
