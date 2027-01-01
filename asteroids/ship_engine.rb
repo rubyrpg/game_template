@@ -5,7 +5,7 @@ class ShipEngine < Engine::Component
   TURNING_SPEED = 300
 
   def awake
-    @velocity ||= Vector[0, 0, 0]
+    @velocity ||= CGLM::Vec3[0, 0, 0]
   end
 
   def update(delta_time)
@@ -14,7 +14,7 @@ class ShipEngine < Engine::Component
     clamp_speed
     game_object.pos += @velocity * delta_time
 
-    game_object.rotation *= Engine::Quaternion.from_euler(Vector[0, 0, torque * delta_time])
+    game_object.rotation *= CGLM::Quat.from_euler(CGLM::Vec3[0, 0, torque * delta_time], degrees: true)
   end
 
   private

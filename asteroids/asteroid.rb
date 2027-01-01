@@ -9,7 +9,7 @@ module Asteroids
       Engine::GameObject.create(
         name: "Asteroid_0#{variant}",
         pos: pos,
-        scale: Vector[50, 50, 50],
+        scale: CGLM::Vec3[50, 50, 50],
         components: [
           Engine::Components::SpriteRenderer.create(material: material)
         ]

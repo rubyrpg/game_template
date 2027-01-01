@@ -11,7 +11,7 @@ class BobAndSpin < Engine::Component
   def update(delta_time)
     @time += delta_time
 
-    game_object.rotation *= Engine::Quaternion.from_euler(Vector[0, SPIN_SPEED * delta_time, 0])
+    game_object.rotation *= CGLM::Quat.from_euler(CGLM::Vec3[0, SPIN_SPEED * delta_time, 0], degrees: true)
     game_object.pos[1] = @start_y + Math.sin(@time * BOB_SPEED) * BOB_HEIGHT
   end
 end

@@ -11,10 +11,10 @@ module Farming
     def self.create_sun
       Engine::GameObject.create(
         name: "Sun",
-        rotation: Vector[-50, 150, 0],
+        rotation: CGLM::Vec3[-50, 150, 0],
         components: [
           Engine::Components::DirectionLight.create(
-            colour: Vector[1.3, 1.25, 0.95],
+            colour: CGLM::Vec3[1.3, 1.25, 0.95],
             cast_shadows: true,
             shadow_distance: 30.0
           )
@@ -25,7 +25,7 @@ module Farming
       # Grass base: 24x24 grid centered on origin
       (-12..11).each do |x|
         (-12..11).each do |z|
-          place("ground_grass", Vector[x, 0, z])
+          place("ground_grass", CGLM::Vec3[x, 0, z])
         end
       end
     end
@@ -41,7 +41,7 @@ module Farming
       field_positions.each do |field|
         4.times do |dx|
           4.times do |dz|
-            place("crops_dirtDoubleRow", Vector[field[:ox] + dx, 0.001, field[:oz] + dz], material: field_mat)
+            place("crops_dirtDoubleRow", CGLM::Vec3[field[:ox] + dx, 0.001, field[:oz] + dz], material: field_mat)
           end
         end
       end
@@ -49,23 +49,23 @@ module Farming
       # Paths between the fields
       # Horizontal path (along X) at z = -0.5 and z = 0.5
       (-4..4).each do |x|
-        place("ground_pathStraight", Vector[x, 0.001, 0], rotation: Vector[0, 90, 0])
+        place("ground_pathStraight", CGLM::Vec3[x, 0.001, 0], rotation: CGLM::Vec3[0, 90, 0])
       end
 
       # Vertical path (along Z) at x = -0.5 and x = 0.5
       (-4..4).each do |z|
-        place("ground_pathStraight", Vector[0, 0.001, z])
+        place("ground_pathStraight", CGLM::Vec3[0, 0.001, z])
       end
 
       # Cross in the center
-      place("ground_pathCross", Vector[0, 0.002, 0])
+      place("ground_pathCross", CGLM::Vec3[0, 0.002, 0])
     end
 
     def self.create_crops
       # Field 1 (NW) - Wheat
       (-4..-1).each do |x|
         (-4..-1).each do |z|
-          place("crops_wheatStageB", Vector[x, -0.05, z], material: crop_mat)
+          place("crops_wheatStageB", CGLM::Vec3[x, -0.05, z], material: crop_mat)
         end
       end
 
@@ -73,7 +73,7 @@ module Farming
       corn_stages = %w[crops_cornStageA crops_cornStageB crops_cornStageC crops_cornStageD]
       (1..4).each do |x|
         (-4..-1).each_with_index do |z, i|
-          place(corn_stages[i], Vector[x, -0.05, z], material: crop_mat)
+          place(corn_stages[i], CGLM::Vec3[x, -0.05, z], material: crop_mat)
         end
       end
 
@@ -81,7 +81,7 @@ module Farming
       (-4..-1).each do |x|
         (1..4).each do |z|
           crop = (x + z).even? ? "crop_carrot" : "crop_turnip"
-          place(crop, Vector[x, -0.05, z], material: crop_mat)
+          place(crop, CGLM::Vec3[x, -0.05, z], material: crop_mat)
         end
       end
 
@@ -89,7 +89,7 @@ module Farming
       (1..4).each do |x|
         (1..4).each do |z|
           crop = (x + z).even? ? "crop_pumpkin" : "crop_melon"
-          place(crop, Vector[x, -0.05, z], material: crop_mat)
+          place(crop, CGLM::Vec3[x, -0.05, z], material: crop_mat)
         end
       end
     end
@@ -98,7 +98,7 @@ module Farming
       # Trees near the farm
       trees = %w[tree_oak tree_default tree_detailed tree_fat tree_simple]
       [[-7, -7], [-7, 0], [-7, 6], [7, -7], [7, 0], [7, 6], [0, -7], [3, 7]].each_with_index do |(x, z), i|
-        place(trees[i % trees.length], Vector[x, 0, z])
+        place(trees[i % trees.length], CGLM::Vec3[x, 0, z])
       end
 
       # Tree line around the perimeter to break up the skyline
@@ -143,41 +143,41 @@ module Farming
       scales = [0.8, 1.0, 1.2, 0.9, 1.1, 0.7, 1.3, 1.0, 0.85, 1.15, 0.75, 1.25, 0.95, 1.05]
       treeline.each_with_index do |(type, x, z), i|
         s = scales[i % scales.length]
-        place(type, Vector[x, 0, z], scale: Vector[s, s, s])
+        place(type, CGLM::Vec3[x, 0, z], scale: CGLM::Vec3[s, s, s])
       end
 
       # Fences along the farm perimeter
       # Front (south) fence between corners
       (-4..4).each do |x|
-        place("fence_simple", Vector[x, 0, 5])
+        place("fence_simple", CGLM::Vec3[x, 0, 5])
       end
 
       # East fence between corners
       (-4..4).each do |z|
-        place("fence_simple", Vector[5, 0, z], rotation: Vector[0, -90, 0])
+        place("fence_simple", CGLM::Vec3[5, 0, z], rotation: CGLM::Vec3[0, -90, 0])
       end
 
       # North fence between corners
       (-4..4).each do |x|
-        place("fence_simple", Vector[x, 0, -5], rotation: Vector[0, 180, 0])
+        place("fence_simple", CGLM::Vec3[x, 0, -5], rotation: CGLM::Vec3[0, 180, 0])
       end
 
       # West fence between corners
       (-4..4).each do |z|
-        place("fence_simple", Vector[-5, 0, z], rotation: Vector[0, 90, 0])
+        place("fence_simple", CGLM::Vec3[-5, 0, z], rotation: CGLM::Vec3[0, 90, 0])
       end
 
       # Corner pieces
-      place("fence_corner", Vector[-5, 0, 5])                                  # front-left
-      place("fence_corner", Vector[5, 0, 5], rotation: Vector[0, -90, 0])     # front-right
-      place("fence_corner", Vector[-5, 0, -5], rotation: Vector[0, 90, 0])    # back-left
-      place("fence_corner", Vector[5, 0, -5], rotation: Vector[0, 180, 0])    # back-right
+      place("fence_corner", CGLM::Vec3[-5, 0, 5])                                  # front-left
+      place("fence_corner", CGLM::Vec3[5, 0, 5], rotation: CGLM::Vec3[0, -90, 0])     # front-right
+      place("fence_corner", CGLM::Vec3[-5, 0, -5], rotation: CGLM::Vec3[0, 90, 0])    # back-left
+      place("fence_corner", CGLM::Vec3[5, 0, -5], rotation: CGLM::Vec3[0, 180, 0])    # back-right
 
       # Tractor parked by the fields
       Engine::GameObject.create(
         name: "tractor",
-        pos: Vector[-7, 0, 3],
-        rotation: Vector[0, 45, 0],
+        pos: CGLM::Vec3[-7, 0, 3],
+        rotation: CGLM::Vec3[0, 45, 0],
         components: [
           Engine::Components::MeshRenderer.create(
             mesh: Engine::Mesh.for("assets/vehicles-kit/tractor"),
@@ -186,21 +186,21 @@ module Farming
         ])
 
       # Farm props
-      place("log_stack", Vector[6, 0, -3])
-      place("pot_large", Vector[6, 0, 4])
-      place("pot_small", Vector[6.5, 0, 3.5])
-      place("sign", Vector[-3, 0, 6], rotation: Vector[0, 180, 0])
-      place("stump_round", Vector[7, 0, 0])
-      place("campfire_stones", Vector[7, 0, -6])
+      place("log_stack", CGLM::Vec3[6, 0, -3])
+      place("pot_large", CGLM::Vec3[6, 0, 4])
+      place("pot_small", CGLM::Vec3[6.5, 0, 3.5])
+      place("sign", CGLM::Vec3[-3, 0, 6], rotation: CGLM::Vec3[0, 180, 0])
+      place("stump_round", CGLM::Vec3[7, 0, 0])
+      place("campfire_stones", CGLM::Vec3[7, 0, -6])
 
       # Animals
-      place_animal("animal-horse", Vector[-7, 0, -2], rotation: Vector[0, 60, 0])
-      place_animal("animal-dog", Vector[7, 0, 2], rotation: Vector[0, -45, 0])
-      place_animal("animal-bison", Vector[-7, 0, -5], rotation: Vector[0, 30, 0])
-      place_animal("animal-horse", Vector[7, 0, -4], rotation: Vector[0, -90, 0])
+      place_animal("animal-horse", CGLM::Vec3[-7, 0, -2], rotation: CGLM::Vec3[0, 60, 0])
+      place_animal("animal-dog", CGLM::Vec3[7, 0, 2], rotation: CGLM::Vec3[0, -45, 0])
+      place_animal("animal-bison", CGLM::Vec3[-7, 0, -5], rotation: CGLM::Vec3[0, 30, 0])
+      place_animal("animal-horse", CGLM::Vec3[7, 0, -4], rotation: CGLM::Vec3[0, -90, 0])
     end
 
-    def self.place_animal(name, pos, rotation: Vector[0, 0, 0])
+    def self.place_animal(name, pos, rotation: CGLM::Vec3[0, 0, 0])
       Engine::GameObject.create(
         name: name,
         pos: pos,
@@ -215,7 +215,7 @@ module Farming
 
     # -- Helpers --
 
-    def self.place(name, pos, rotation: Vector[0, 0, 0], scale: Vector[1, 1, 1], material: nature_mat)
+    def self.place(name, pos, rotation: CGLM::Vec3[0, 0, 0], scale: CGLM::Vec3[1, 1, 1], material: nature_mat)
       Engine::GameObject.create(
         name: name,
         pos: pos,
@@ -247,7 +247,7 @@ module Farming
       @vehicle_mat ||= begin
         # default: UV-mapped model with a colour texture
         mat = Engine::Material.create(shader: Engine::Shader.default)
-        mat.set_vec3("baseColour", Vector[1, 1, 1])
+        mat.set_vec3("baseColour", CGLM::Vec3[1, 1, 1])
         mat.set_texture("image", Engine::Texture.for("assets/textures/car-colormap.png"))
         mat.set_float("ambientStrength", 0.5)
         mat.set_float("specularStrength", 0.3)
@@ -260,7 +260,7 @@ module Farming
       @prototype_mat ||= begin
         # default: UV-mapped model with a colour texture
         mat = Engine::Material.create(shader: Engine::Shader.default)
-        mat.set_vec3("baseColour", Vector[1, 1, 1])
+        mat.set_vec3("baseColour", CGLM::Vec3[1, 1, 1])
         mat.set_texture("image", Engine::Texture.for("assets/textures/colormap.png"))
         mat.set_float("ambientStrength", 0.5)
         mat.set_float("specularStrength", 0.1)

@@ -36,6 +36,6 @@ class ButtonInput < Engine::Component
     x = (mouse_pos[0] / screen_w) * 2.0 * half_w - half_w
     y = ((screen_h - mouse_pos[1]) / screen_h) * 2.0 * half_h - half_h
 
-    Vector[x, y, 0]
+    CGLM::Vec3[x, y, 0]
   end
 end

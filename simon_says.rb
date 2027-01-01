@@ -12,9 +12,9 @@ Engine.start do
   )
 
   Rendering::RenderPipeline.set_skybox_colors(
-    ground: Vector[0.05, 0.05, 0.1],
-    horizon: Vector[0.1, 0.1, 0.15],
-    sky: Vector[0.05, 0.05, 0.1],
+    ground: CGLM::Vec3[0.05, 0.05, 0.1],
+    horizon: CGLM::Vec3[0.1, 0.1, 0.15],
+    sky: CGLM::Vec3[0.05, 0.05, 0.1],
     ground_y: -0.1,
     horizon_y: 0.0,
     sky_y: 0.3
